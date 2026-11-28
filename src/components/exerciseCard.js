@@ -516,13 +516,14 @@ export function renderExerciseCard(container, exercise, onComplete) {
     revealFlash = () => { clearTimeout(flashTimer); flashBanner.innerHTML = shownHtml; };
   }
 
-  // Listen-only questions hide the word, so it is spoken as soon as the card appears
+  // Listen-only and kindergarten questions: the word is spoken as soon as the card appears
   if (exercise.autoSpeak && wordSpeakBtn) {
     setTimeout(() => {
       if (!container.isConnected || hasAnswered) return;
       wordSpeakBtn.classList.add('animate-pulse', 'ring-4', 'ring-amber-300', 'bg-amber-100');
       const onEnd = () => wordSpeakBtn.classList.remove('animate-pulse', 'ring-4', 'ring-amber-300', 'bg-amber-100');
-      speech.speakEnglish(exercise.soundCue, onEnd);
+      if (exercise.category === 'russian') speech.speakRussian(exercise.soundCue, onEnd);
+      else speech.speakEnglish(exercise.soundCue, onEnd);
     }, 400);
   }
 

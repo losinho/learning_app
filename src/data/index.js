@@ -43,8 +43,12 @@ const SOURCES = {
   ],
   english: [
     // Gan, grade 1 and grade 2 (no official English before grade 3): mixed topics by default; the child can pick
-    // one topic and turn on listen-only (saved per profile)
-    { grades: ['gan', '1', '2'], build: (n, profile) => getEnglishAge5Exercises(n, profile?.englishTopic || null, { listenOnly: Boolean(profile?.englishListenOnly) }) },
+    // one topic and turn on listen-only (saved per profile). In gan the word is spoken automatically and mixed
+    // rounds keep to simple everyday words.
+    { grades: ['gan', '1', '2'], build: (n, profile) => getEnglishAge5Exercises(n, profile?.englishTopic || null, {
+      listenOnly: Boolean(profile?.englishListenOnly),
+      kindergarten: gradeOfProfile(profile) === 'gan'
+    }) },
     { grades: ['3'], build: (n) => getEnglishGrade3Exercises(n) },
     { grades: ['4'], build: (n) => getEnglishGrade4Exercises(n) }
   ],
@@ -54,6 +58,7 @@ const SOURCES = {
   russian: [
     { grades: ['gan', '1', '2', '3', '4'], build: (n, profile) => getRussianAge5Exercises(n, {
       gender: profile?.gender,
+      kindergarten: gradeOfProfile(profile) === 'gan',
       reading: ['2', '3', '4'].includes(gradeOfProfile(profile))
     }) }
   ]

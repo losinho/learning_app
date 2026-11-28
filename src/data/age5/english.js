@@ -370,8 +370,8 @@ function capitalize(word) {
 }
 
 // Word -> picture: shows & speaks an English word, child picks the picture (3 options, same topic)
-export function generateEnglishWordMatch(topicKey, targetWord = null) {
-  const topic = ENGLISH_VOCABULARY_TOPICS[topicKey];
+export function generateEnglishWordMatch(topicKey, targetWord = null, topics = ENGLISH_VOCABULARY_TOPICS) {
+  const topic = topics[topicKey];
   const target = targetWord || pickRandom(topic.words);
   const distractors = shuffle(topic.words.filter(w => w.word !== target.word)).slice(0, 2);
 
@@ -425,7 +425,7 @@ export function topicHebrewName(topicKey) {
   return (title.match(/\((.+)\)/) || [null, title])[1];
 }
 
-// Odd one out: 3 pictures of one kind + 1 that doesn't belong, each with its English word
+// Odd one out: 3 pictures of one kind + 1 that doesn't belong, each with its English word (grade 3, who read)
 export function generateEnglishOddOneOut() {
   const { groupKey, group, odd } = pickOddOneOut(ENGLISH_VOCABULARY_TOPICS);
   return {
@@ -467,16 +467,36 @@ function toListenOnly(ex) {
   };
 }
 
+// Kindergarten (children who can't read yet): mixed rounds use only these everyday topics, and only the
+// first (most common) words of each, so every question is a word the child has a real chance to know.
+export const SIMPLE_TOPICS = ['colors', 'fruits', 'vegetables', 'animals', 'food', 'body', 'clothes', 'transport', 'family', 'numbers'];
+export const SIMPLE_WORDS_PER_TOPIC = 10;
+
+export function simpleTopics(topics) {
+  return Object.fromEntries(SIMPLE_TOPICS.filter(k => topics[k])
+    .map(k => [k, { ...topics[k], words: topics[k].words.slice(0, SIMPLE_WORDS_PER_TOPIC) }]));
+}
+
+// The word is spoken as soon as the card appears, so a child who can't read still hears it
+function withAutoSpeak(ex) {
+  return ex.correctAnswerHebrew ? { ...ex, autoSpeak: true } : ex;
+}
+
 // Generates a fresh round. With no topic, the round mixes topics (no topic twice in a row)
-// and every 5 questions include 1 odd-one-out and 1 letter-matching question.
+// and every 5 questions include 1 letter-matching question.
 // topicKey: a topic ('fruits', 'colors', ...) practises only that topic; 'letters' practises only letters.
 // options.listenOnly hides the English word so the child must recognise it by ear.
+// options.kindergarten: every question is "hear the word → tap the picture" (spoken automatically), mixed
+// rounds use only the simple topics and have no letter questions.
+// There is no odd-one-out here (grade 3 has it): its pictures can be sorted without knowing any English, and its written
+// labels can't be read by these children, so it taught no English.
 export function getEnglishAge5Exercises(count = 20, topicKey = null, options = {}) {
-  const round = buildEnglishRound(count, topicKey);
+  let round = buildEnglishRound(count, topicKey, options.kindergarten);
+  if (options.kindergarten) round = round.map(withAutoSpeak);
   return options.listenOnly ? round.map(toListenOnly) : round;
 }
 
-function buildEnglishRound(count, topicKey) {
+function buildEnglishRound(count, topicKey, kindergarten = false) {
   if (topicKey === 'letters') {
     // 26 letters, so a round of up to 26 never repeats one
     const letters = shuffle(ALPHABET);
@@ -497,21 +517,15 @@ function buildEnglishRound(count, topicKey) {
     return list;
   }
 
-  const topicKeys = Object.keys(ENGLISH_VOCABULARY_TOPICS);
+  const topics = kindergarten ? simpleTopics(ENGLISH_VOCABULARY_TOPICS) : ENGLISH_VOCABULARY_TOPICS;
+  const topicKeys = Object.keys(topics);
   let topicQueue = [];
   const usedWords = new Set();
   const usedLetters = new Set();
   const list = [];
 
   for (let i = 0; i < count; i++) {
-    if (i % 5 === 2) {
-      let ex = generateEnglishOddOneOut();
-      for (let tries = 0; tries < 10 && usedWords.has(ex.correctOptionId); tries++) ex = generateEnglishOddOneOut();
-      usedWords.add(ex.correctOptionId);
-      list.push(ex);
-      continue;
-    }
-    if (i % 5 === 4) {
+    if (!kindergarten && i % 5 === 4) {
       let letter;
       do { letter = pickRandom(ALPHABET); } while (usedLetters.has(letter));
       usedLetters.add(letter);
@@ -521,10 +535,11 @@ function buildEnglishRound(count, topicKey) {
 
     if (topicQueue.length === 0) topicQueue = shuffle(topicKeys);
     const topicKey = topicQueue.pop();
-    const fresh = ENGLISH_VOCABULARY_TOPICS[topicKey].words.filter(w => !usedWords.has(w.word));
-    const target = pickRandom(fresh.length ? fresh : ENGLISH_VOCABULARY_TOPICS[topicKey].words);
+    const words = topics[topicKey].words;
+    const fresh = words.filter(w => !usedWords.has(w.word));
+    const target = pickRandom(fresh.length ? fresh : words);
     usedWords.add(target.word);
-    list.push(generateEnglishWordMatch(topicKey, target));
+    list.push(generateEnglishWordMatch(topicKey, target, topics));
   }
   return list;
 }

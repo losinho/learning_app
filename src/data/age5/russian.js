@@ -1,7 +1,7 @@
 // Basic Russian (gan level — enrichment; Russian is not part of the Ministry curriculum).
 // Same idea as age-5 English: hear + see a Russian word → pick the picture from the same topic; plus
 // upper/lower-case Cyrillic letter matching. Pictures and Hebrew meanings come from the English word bank.
-import { ENGLISH_VOCABULARY_TOPICS, topicHebrewName } from './english.js';
+import { ENGLISH_VOCABULARY_TOPICS, topicHebrewName, simpleTopics } from './english.js';
 import { pickOddOneOut } from '../../engine/oddOneOut.js';
 import { shuffle } from '../../engine/random.js';
 
@@ -163,24 +163,30 @@ export function generateRussianLetterMatch(letter = null) {
 }
 
 // A round mixes topics (no topic repeats until all are used, no word repeats). Every 5 questions include
-// 1 odd-one-out and 1 letter question. options.gender ('boy' / 'girl') adds the feelings topic in the
-// matching form; options.reading (children who read, grade 2+) turns 1 word question in 5 into picture → word.
+// 1 letter question, and for readers 1 odd-one-out. options.gender ('boy' / 'girl') adds the feelings topic
+// in the matching form; options.reading (children who read, grade 2+) turns 1 word question in 5 into
+// picture → word and adds the odd-one-out (its pictures carry written Russian words, so it only teaches
+// Russian to a child who can read them).
+// options.kindergarten: every question is "hear the word → tap the picture", spoken automatically, from the
+// simple everyday topics only, with no letter questions.
 export function getRussianAge5Exercises(count = 20, options = {}) {
-  const topics = russianTopicsFor(options.gender);
+  const kindergarten = Boolean(options.kindergarten);
+  const allTopics = russianTopicsFor(options.gender);
+  const topics = kindergarten ? simpleTopics(allTopics) : allTopics;
   const topicKeys = Object.keys(topics);
   let topicQueue = [];
   const usedWords = new Set();
   const usedLetters = new Set();
   const list = [];
   for (let i = 0; i < count; i++) {
-    if (i % 5 === 4) {
+    if (!kindergarten && i % 5 === 4) {
       let letter;
       do { letter = pickRandom(RUSSIAN_ALPHABET); } while (usedLetters.has(letter));
       usedLetters.add(letter);
       list.push(generateRussianLetterMatch(letter));
       continue;
     }
-    if (i % 5 === 2) {
+    if (options.reading && i % 5 === 2) {
       let ex = generateRussianOddOneOut(topics);
       for (let tries = 0; tries < 10 && usedWords.has(ex.correctOptionId); tries++) ex = generateRussianOddOneOut(topics);
       usedWords.add(ex.correctOptionId);
@@ -194,7 +200,8 @@ export function getRussianAge5Exercises(count = 20, options = {}) {
     const target = pickRandom(fresh.length ? fresh : words);
     usedWords.add(target.word);
     const generate = options.reading && i % 5 === 1 ? generateRussianPictureToWord : generateRussianWordMatch;
-    list.push(generate(topicKey, target, topics));
+    const ex = generate(topicKey, target, topics);
+    list.push(kindergarten ? { ...ex, autoSpeak: true } : ex);
   }
   return list;
 }

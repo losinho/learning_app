@@ -1,5 +1,5 @@
 // Service Worker for 100% offline capability
-const CACHE_NAME = 'edu-learning-app-v50';
+const CACHE_NAME = 'edu-learning-app-v51';
 
 const ASSETS_TO_CACHE = [
   './',
