@@ -4,6 +4,7 @@
 import { ENGLISH_VOCABULARY_TOPICS, topicHebrewName, simpleTopics } from './english.js';
 import { pickOddOneOut } from '../../engine/oddOneOut.js';
 import { shuffle } from '../../engine/random.js';
+import { toFindInPicture } from '../../engine/findInPicture.js';
 
 // Russian word per English bank word, by topic ('orange' the colour ≠ 'orange' the fruit)
 const RUSSIAN_WORDS = {
@@ -200,8 +201,11 @@ export function getRussianAge5Exercises(count = 20, options = {}) {
     const target = pickRandom(fresh.length ? fresh : words);
     usedWords.add(target.word);
     const generate = options.reading && i % 5 === 1 ? generateRussianPictureToWord : generateRussianWordMatch;
-    const ex = generate(topicKey, target, topics);
-    list.push(kindergarten ? { ...ex, autoSpeak: true } : ex);
+    let ex = generate(topicKey, target, topics);
+    if (kindergarten) ex = { ...ex, autoSpeak: true };
+    // Every 3rd question (gan) or 5th (older) is "find it in the picture"
+    if (generate === generateRussianWordMatch && (kindergarten ? i % 3 === 2 : i % 5 === 3)) ex = toFindInPicture(ex, topicKey, words);
+    list.push(ex);
   }
   return list;
 }

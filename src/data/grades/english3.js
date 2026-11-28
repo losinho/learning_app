@@ -2,6 +2,7 @@
 // Can-do goals covered: match a word to a picture, recognise everyday nouns/adjectives/action words,
 // recognise upper- and lower-case letters, letter–sound links (phonics), read short sentences.
 // Reuses the age-5 vocabulary bank; here the child READS the word (age 5 mostly listens).
+import { generateColorPhraseMatch, generateColorPhraseReading } from '../age5/englishPhrases.js';
 import { ENGLISH_VOCABULARY_TOPICS, generateEnglishWordMatch, generateEnglishLetterMatch, generateEnglishOddOneOut } from '../age5/english.js';
 import { mixRound } from './roundUtils.js';
 import { shuffle } from '../../engine/random.js';
@@ -182,7 +183,9 @@ export function getEnglishGrade3Exercises(count = 20) {
     generateGrade3BuildWord,
     generateGrade3MissingLetter,
     generateGrade3Sentence,
+    () => generateColorPhraseMatch(),
     generateEnglishOddOneOut,
+    () => generateColorPhraseReading(),
     () => generateEnglishLetterMatch()
   ]);
 }

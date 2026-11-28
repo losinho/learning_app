@@ -47,7 +47,8 @@ const SOURCES = {
     // rounds keep to simple everyday words.
     { grades: ['gan', '1', '2'], build: (n, profile) => getEnglishAge5Exercises(n, profile?.englishTopic || null, {
       listenOnly: Boolean(profile?.englishListenOnly),
-      kindergarten: gradeOfProfile(profile) === 'gan'
+      kindergarten: gradeOfProfile(profile) === 'gan',
+      phrases: gradeOfProfile(profile) === '2'
     }) },
     { grades: ['3'], build: (n) => getEnglishGrade3Exercises(n) },
     { grades: ['4'], build: (n) => getEnglishGrade4Exercises(n) }

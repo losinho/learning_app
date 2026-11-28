@@ -6,6 +6,8 @@
 // picks the matching picture out of 3 options from the SAME topic.
 import { shuffle } from '../../engine/random.js';
 import { pickOddOneOut } from '../../engine/oddOneOut.js';
+import { toFindInPicture } from '../../engine/findInPicture.js';
+import { generateColorPhraseMatch, COLOR_PHRASES } from './englishPhrases.js';
 
 // Each topic: title (shown on the card & used as the topic in the parent report)
 // and words { word, emoji, he }.
@@ -390,6 +392,7 @@ export function generateEnglishWordMatch(topicKey, targetWord = null, topics = E
     lang: 'en-US',
     correctOptionId: target.word,
     correctAnswerHebrew: target.he,
+    topicKey,
     options
   };
 }
@@ -490,13 +493,20 @@ function withAutoSpeak(ex) {
 // rounds use only the simple topics and have no letter questions.
 // There is no odd-one-out here (grade 3 has it): its pictures can be sorted without knowing any English, and its written
 // labels can't be read by these children, so it taught no English.
+// Every 3rd question (gan) or 5th (grades 1–2) is "find it in the picture": the same word, tapped in a scene.
+// options.phrases (grade 2) adds a two-word phrase question ("orange book") to every 5 questions.
 export function getEnglishAge5Exercises(count = 20, topicKey = null, options = {}) {
-  let round = buildEnglishRound(count, topicKey, options.kindergarten);
-  if (options.kindergarten) round = round.map(withAutoSpeak);
+  const kindergarten = Boolean(options.kindergarten);
+  let round = buildEnglishRound(count, topicKey, kindergarten, Boolean(options.phrases));
+  if (kindergarten) round = round.map(withAutoSpeak);
+  const topics = kindergarten && !topicKey ? simpleTopics(ENGLISH_VOCABULARY_TOPICS) : ENGLISH_VOCABULARY_TOPICS;
+  round = round.map((ex, i) => (kindergarten ? i % 3 === 2 : i % 5 === 1) && ex.topicKey
+    ? toFindInPicture(ex, ex.topicKey, topics[ex.topicKey].words)
+    : ex);
   return options.listenOnly ? round.map(toListenOnly) : round;
 }
 
-function buildEnglishRound(count, topicKey, kindergarten = false) {
+function buildEnglishRound(count, topicKey, kindergarten = false, phrases = false) {
   if (topicKey === 'letters') {
     // 26 letters, so a round of up to 26 never repeats one
     const letters = shuffle(ALPHABET);
@@ -525,6 +535,13 @@ function buildEnglishRound(count, topicKey, kindergarten = false) {
   const list = [];
 
   for (let i = 0; i < count; i++) {
+    if (phrases && i % 5 === 2) {
+      const fresh = COLOR_PHRASES.filter(p => !usedWords.has(p.phrase));
+      const target = pickRandom(fresh.length ? fresh : COLOR_PHRASES);
+      usedWords.add(target.phrase);
+      list.push(generateColorPhraseMatch(target));
+      continue;
+    }
     if (!kindergarten && i % 5 === 4) {
       let letter;
       do { letter = pickRandom(ALPHABET); } while (usedLetters.has(letter));

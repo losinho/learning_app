@@ -64,6 +64,7 @@ export function renderExerciseCard(container, exercise, onComplete) {
             </button>`}
           </div>
 
+          ${exercise.layout === 'scene' ? sceneHtml(exercise) : `
           <!-- Options Grid (4 options, e.g. odd one out: 2×2 on phones, one row on wider screens) -->
           <div class="grid ${exercise.options.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3'} gap-4 w-full mt-2">
             ${exercise.options.map(opt => `
@@ -79,7 +80,7 @@ export function renderExerciseCard(container, exercise, onComplete) {
                   : ''}
               </button>
             `).join('')}
-          </div>
+          </div>`}
         </div>
       `;
       break;
@@ -816,4 +817,19 @@ export function renderExerciseCard(container, exercise, onComplete) {
     sfx.playClick();
     triggerNext();
   });
+}
+
+// "Find it in the picture": the options are scattered over a themed background (see engine/findInPicture.js)
+function sceneHtml(exercise) {
+  const { sky, ground, horizon } = exercise.scene;
+  return `
+    <div class="picture-scene relative w-full max-w-xl rounded-3xl border-4 border-amber-200 shadow-inner overflow-hidden"
+         style="aspect-ratio:4/3;background:linear-gradient(${sky} 0 ${horizon}%, ${ground} ${horizon}% 100%)">
+      ${exercise.options.map(opt => `
+        <button data-id="${opt.id}" aria-label="${opt.id}"
+          class="option-card scene-item absolute flex items-center justify-center cursor-pointer"
+          style="left:${opt.x}%;top:${opt.y}%;transform:translate(-50%,-50%) rotate(${opt.rotate}deg)">
+          <span class="text-5xl sm:text-7xl filter drop-shadow-md">${opt.emoji}</span>
+        </button>`).join('')}
+    </div>`;
 }
