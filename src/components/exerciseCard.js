@@ -524,7 +524,8 @@ export function renderExerciseCard(container, exercise, onComplete) {
       wordSpeakBtn.classList.add('animate-pulse', 'ring-4', 'ring-amber-300', 'bg-amber-100');
       const onEnd = () => wordSpeakBtn.classList.remove('animate-pulse', 'ring-4', 'ring-amber-300', 'bg-amber-100');
       if (exercise.category === 'russian') speech.speakRussian(exercise.soundCue, onEnd);
-      else speech.speakEnglish(exercise.soundCue, onEnd);
+      else if (exercise.category === 'english') speech.speakEnglish(exercise.soundCue, onEnd);
+      else speech.speakHebrew(exercise.soundCue, onEnd);
     }, 400);
   }
 

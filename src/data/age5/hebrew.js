@@ -3,6 +3,7 @@
 import { shuffle } from '../../engine/random.js';
 import { pickOddOneOut } from '../../engine/oddOneOut.js';
 import { ENGLISH_VOCABULARY_TOPICS, topicHebrewName } from './english.js';
+import { generateStoryListening, generateWhoSaid } from './hebrewListening.js';
 
 // syllables: the word split for clapping. null = left out of the syllable game because the count
 // is ambiguous for children (initial shva like דְּבוֹרָה, or patah genuva like תַּפּוּחַ).
@@ -487,6 +488,8 @@ export function generateHebrewOddOneOut() {
 // The same question (same type + same target) never appears twice in one round.
 export function getHebrewAge5Exercises(count = 20) {
   const generators = [
+    generateStoryListening,
+    generateWhoSaid,
     generateDynamicWordMatch,
     generateDynamicInitialSound,
     generateSyllableCount,

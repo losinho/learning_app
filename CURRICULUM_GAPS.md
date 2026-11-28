@@ -1,0 +1,232 @@
+# Curriculum gap map — what the app is missing, per grade
+
+Checked 2026-11-28 against the Ministry documents (listed at the end) and the app's code as it is now,
+including the uncommitted grade 1–2 geometry work (`src/engine/geometry12.js`).
+
+Legend: ✅ covered · 🟡 partly · ❌ missing · ⭐ = recommended next (most value for the effort, and it fits the app's tap-to-answer format)
+
+Things an app like this can't really cover are listed once at the end, not as gaps in every grade:
+handwriting, speaking and conversation, reading aloud fluently, reading whole books, building things by hand.
+
+---
+
+## גן חובה (kindergarten)
+
+### Hebrew
+| Expected by the end of gan | App |
+|---|---|
+| Syllables, rhyme, first sound ↔ letter, final sound | ✅ |
+| Letter names and shapes | ✅ |
+| Plural (morphology) | ✅ |
+| Vocabulary | ✅ 45 words |
+| Splitting a word into smaller sound units (פִּי–ל, בָּ–לוֹ–ן) | ❌ |
+| Listening comprehension: hear a short story, answer questions about it with pictures | ✅ "מקשיבים לסיפור" (7 stories × 3 questions, read aloud automatically) |
+| Masculine and feminine said aloud | ✅ "מי אמר?" (hear "אני שמחה" → boy or girl) |
+| Same-sound letters (כ/ק, ת/ט) | 🟡 used only to avoid confusing distractors, never taught as a question |
+
+### Math
+| Expected by the end of gan | App |
+|---|---|
+| Counting objects to 20, comparing groups, adding and subtracting within 10, ordinal numbers to 6th | ✅ |
+| Shapes (any colour, size or orientation), solids, spatial words, coins, buying | ✅ |
+| Patterns and sequences (חוקיות) | ✅ |
+| Seeing a small amount at a glance (ten frame) | ✅ |
+| Matching numerals 1–10 to amounts (see "7" → tap 7 things) | ✅ "מספר וכמות" |
+| Counting back from 10 | ✅ "סופרים לאחור" (10, 9, 8, ?) |
+| Comparing length, weight and volume | ✅ "ארוך וקצר" (ribbons), "כבד וקל" (balance scale), "הרבה ומעט" (water in glasses) |
+| Sharing equally | ✅ "מחלקים שווה בשווה" (6 apples for 2 children → 3 each) |
+| Sorting and classifying (which group does it go in?) | 🟡 only the Hebrew odd-one-out |
+| Symmetry | ❌ |
+| Right and left, simple maps | ❌ (right/left was left out on purpose) |
+| Clock as a time tool, reading a simple diagram | ❌ |
+
+### English (no official program for gan; enrichment)
+Hear the word → tap the picture, find it in the picture, and letters are all there. Nothing important is missing.
+Optional: classroom actions ("clap", "jump", "sit down") with a picture of the action, and "Hello / What's your name?".
+
+---
+
+## כיתה א׳ (grade 1)
+
+### Hebrew
+| Expected | App |
+|---|---|
+| Decoding with niqqud: syllables, same-sound vowels, reading words and sentences, building words | ✅ |
+| **Reading a short text and answering questions** (not just one sentence) | ❌ ⭐ (grade 2 has 3 stories; grade 1 has none) |
+| Final letters ך ם ן ף ץ: when to use which | ❌ ⭐ |
+| Full stop and question mark (needed by the end of grade 2) | ❌ |
+| Writing a heard word (dictation by tapping letters + niqqud) | 🟡 "בונים מילה" builds from syllables, not letters |
+
+### Math (new program, 2023)
+| Topic (hours) | App |
+|---|---|
+| Numbers to 100 (45 h): counting, sequences of +2/+5/+10, comparing in words | ✅ |
+| **Number line**: place a number, find a misplaced one | ❌ ⭐ |
+| Reading number names (e.g. "ארבעים ושבע" → 47) | ❌ |
+| Estimating and counting up to 100 objects (grouping by 10) | 🟡 counting goes to 20 only |
+| Operations (45 h): adding and subtracting within 20, missing number | ✅ |
+| **Word problems with pictures** ("8 flowers, some yellow, some red…") | ❌ ⭐ |
+| Shapes (13 h): polygon or not, sides and corners | ✅ (in the uncommitted geometry work) |
+| Line symmetry, sorting shapes, splitting and joining shapes | ❌ |
+| Maps and relative position | ❌ |
+| Length (15 h): comparing, ruler in cm | ✅ |
+| Time (5 h): clock in whole hours | ✅ · **how long something lasts in whole hours** ❌ |
+| **Data (3 h): reading a bar chart or pictogram** | ❌ ⭐ (the grade-3 chart generator could be reused with small numbers) |
+
+### English
+No official program. Uses the gan English plus "find it in the picture". Nothing is missing.
+
+---
+
+## כיתה ב׳ (grade 2)
+
+### Hebrew
+| Expected (by the end of grade 2: fluent, accurate niqqud reading) | App |
+|---|---|
+| Spelling same-sound letters (ס/שׂ, ת/ט, כ/ק, א/ע, ח/כ) | ✅ |
+| Reading comprehension | 🟡 only 3 short stories × 3 questions, so they repeat fast ⭐ (more stories, including informational text and instructions) |
+| Plurals, word families (shared root) | ✅ |
+| **Prefix letters** (ו/ה/ב/כ/ל/מ/ש): "בַּבַּיִת = בְּ + בַּיִת" | ❌ ⭐ |
+| Masculine and feminine, agreement | ❌ (only grades 3–4 have it) |
+| Letter order (alphabet order) | ❌ |
+| Full stop, question mark | ❌ |
+| Final letters in spelling | 🟡 handled in the distractors, not asked directly |
+
+### Math (new program)
+| Topic (hours) | App |
+|---|---|
+| Numbers to 1,000 (20 h): place value, comparing with < > = | ✅ |
+| Reading and writing numbers in words, number line to 1,000 | ❌ |
+| Skip counting by 10/20/50/100, sequences to 1,000, finding the mistake in a sequence | ❌ (grade-1 sequences stay within 100) |
+| Operations (65 h): adding and subtracting within 100 (also in columns), ×2/×4/×5/×10 facts, equal groups, half | ✅ |
+| Properties of 0 and 1 in × and ÷; adding and subtracting as opposite operations | ❌ (a grade-3 generator exists) |
+| **Money: can I buy these two things? How much change?** | ❌ ⭐ |
+| Shapes (8 h): kinds of triangles, right angle | ✅ (uncommitted) |
+| Length (10 h): ruler, perimeter | ✅ (uncommitted) · the metre ❌ |
+| Solids and volume (10 h): naming solids, faces/edges/corners | ✅ (uncommitted) · **comparing volume (which holds more)** ❌ |
+| Time (5 h): analog clock with half hours | ✅ · **digital clock** ❌ · **how long in half hours** ❌ |
+| **Data (10 h!): table, bar chart, pictogram** | ❌ ⭐ the biggest grade-2 gap |
+
+### English
+No official program. Gan English, picture scenes and the new "orange book" phrases. Nothing is missing.
+
+---
+
+## כיתה ג׳ (grade 3)
+
+### Hebrew (2003 program, goals set "by the end of grade 4"; the app shares one pool for grades 3–4)
+| Expected | App |
+|---|---|
+| Reading comprehension of informational texts | 🟡 3 passages × 4 questions (repeats quickly) |
+| **Main idea vs. details** | ❌ ⭐ |
+| **Poetry: rhyme, rhythm, repetition, meaning** | ❌ |
+| Following written instructions; getting information from a map, caption or picture | ❌ |
+| Root, gender/number agreement, number words, construct state (סמיכות) | ✅ |
+| Singular/plural **exceptions and the dual form** (עיניים, אופניים) | ❌ |
+| **Verb tenses and persons** (הלכתי / הולך / אלך) | ❌ ⭐ |
+| Prepositions with endings (לי, לך, שלו, איתנו) | ❌ |
+| ה הידיעה and ו החיבור | ❌ |
+| Linking words (אבל, כי, לכן) | ❌ |
+| **Synonyms and opposites** | ❌ ⭐ (easy to build) |
+| Common expressions, idioms, proverbs | ❌ |
+| Punctuation: comma and quotation marks | ❌ |
+| Alphabet order and looking up a word in a dictionary | ❌ |
+| Spelling ("כתיבה בכתיב נכון") | ❌ for grades 3–4 |
+
+### Math (new program, applies this year)
+| Topic (hours) | App |
+|---|---|
+| Numbers to 10,000 (25 h): place value, comparing, ×10/×100, rounding, sequences | ✅ |
+| Reading and writing numbers in words; the number line | ❌ |
+| Operations (75 h): columns, multiplication table, order of operations, brackets, equations, distributive law, ×/÷ by tens and hundreds | ✅ |
+| **Division with remainder within the multiplication table** | 🟡 built, but only offered in grade 4 rounds ⭐ (just add it to grade 3) |
+| Divisibility by 2, 5 and 10; even/odd | ❌ |
+| Dividing a 2-digit number by splitting it (84 ÷ 4 = 80 ÷ 4 + 4 ÷ 4) | ❌ |
+| **Word problems (two steps)** | 🟡 only 3 fixed items ⭐ |
+| Angles, triangles by angles and by sides | ✅ |
+| Area (10 h): unit squares, comparing | ✅ · cm² vs m² ❌ · area vs perimeter 🟡 |
+| **Boxes and cubes (5 h): nets of a box, cube vs. box** | ❌ |
+| Time (5 h): analog clock to the minute, how long | ✅ · digital clock ❌ |
+| Data (10 h): tables, pictograms | ✅ |
+| Money: shekels ↔ agorot | ❌ |
+
+### English (Pre-A1, "Pre-foundation", Pre Band I ≈ 200 words)
+| Can-do | App |
+|---|---|
+| Match a word to a picture, upper/lower-case letters, read short sentences | ✅ |
+| First letter sound, missing letter, building a word | ✅ |
+| **Phonemic awareness: rhymes (cat/hat), word families (-at, -an), blending sounds (/c/ /a/ /t/ → cat), the odd sound out** | ❌ ⭐ |
+| **Sight words** (the, is, I, a, you, can, have…) | ❌ ⭐ |
+| **Numbers, days of the week, prices and dates by ear** | ❌ (no days or months in the word bank) |
+| Simple classroom instructions ("Open your book", "Stop") | ❌ |
+| "What's your name? / How old are you? / What is it?" | ❌ in grade 3 (grade 4 has 3 fixed items) |
+| Full stop, question mark, capital letter at the start of a sentence | ❌ |
+| Vocabulary from the official Pre Band I list | ❓ not checked: the list is in a separate Excel file the Ministry publishes |
+
+---
+
+## כיתה ד׳ (grade 4)
+
+### Hebrew
+Same as grade 3 above (one shared pool). Grade 4 should get the harder half: verb tenses, prepositions with endings, idioms, poetry.
+
+### Math (the old program applies this year; the new one from next year (תשפ"ח). They are close.)
+| Topic (hours) | App |
+|---|---|
+| Numbers to 1,000,000 (15 h): place value, comparing, rounding | ✅ |
+| Reading/writing big numbers in words; the number line in thousands | ❌ |
+| Operations (35 h): long ×, long ÷, 2-digit × 2-digit, estimating, divisibility by 3/6/9, remainders | ✅ |
+| Order of operations with brackets in big numbers; "make the biggest/smallest result" puzzles | ❌ |
+| **Word problems (multi-step)** | ❌ ⭐ |
+| Fractions (35 h): part of a whole, of an amount, on the number line, comparing, equivalent, + − with equal denominators, whole × fraction | ✅ |
+| **Adding fractions when one denominator is a multiple of the other (½ + ¼)** | ❌ ⭐ |
+| Fractions bigger than 1 and mixed numbers | 🟡 |
+| Geometry (35 h): parallel/perpendicular, naming quadrilaterals, rectangle area and perimeter | ✅ |
+| **Properties of square, rectangle, rhombus, parallelogram, trapezoid** (sides, angles, diagonals, symmetry) | 🟡 naming only ⭐ |
+| Diagonals (how many from one corner?) | ❌ |
+| Perimeter of any quadrilateral | 🟡 rectangle only |
+| **Length units: km, m, dm, cm, mm** | ❌ ⭐ |
+| Calendar, time in months/weeks/days | ✅ |
+| Data (8 h): pie chart, tables, pictograms | ✅ |
+
+### English (A1, "Foundation", Band I ≈ 1,000+ words)
+| Can-do / structure (grade 4 is mostly understanding, not producing) | App |
+|---|---|
+| am/is/are, have/has, a/an, present simple, plurals, opposites | ✅ |
+| **Reading short texts / illustrated stories with questions** | ❌ ⭐ the biggest grade-4 gap |
+| **There is / there are** | ❌ ⭐ |
+| **can / can't** (ability) | ❌ ⭐ |
+| **Prepositions of place (in, on, under, next to)** | ❌ ⭐ (the gan "position" pictures could be reused) |
+| Wh-questions (what, where, who, how many) | 🟡 3 fixed Q&A items |
+| Imperatives, "Let's…" | ❌ |
+| Present progressive (he is running), seeing it and understanding it | ❌ |
+| Phonics: digraphs (sh, ch, th), long vowels / silent e | ❌ |
+| Spelling common words | 🟡 "Build the word" (grade 3) |
+| Vocabulary size | ❌ the app has ~150 words; Band I is about 1,000. Days, months, school, house, weather, time and jobs are missing |
+
+---
+
+## Top 10 next steps (value ÷ effort)
+
+1. **Data charts for grades 1–2** (bar chart, pictogram, table): reuse the grade-3 chart generator with small numbers. Grade 2 gives it 10 hours, and the app has nothing.
+2. **Division with remainder in grade 3**: it already exists, only add it to the grade-3 list.
+3. **Word problems for grades 1–4**: generated from templates, with pictures in grade 1. Today there are only 3 fixed ones.
+4. **English grade 4: there is/are, can/can't, prepositions of place, short illustrated stories**.
+5. **English grade 3: rhymes and word families, blending, sight words, days and numbers by ear**.
+6. **Hebrew grades 3–4: synonyms and opposites, verb tenses and persons, main-idea questions**.
+7. **Hebrew grades 1–2: final letters, prefix letters (ו/ה/ב/ל/מ/ש), more short stories with questions**.
+8. **Math grade 2: money (buy two things, change), digital clock, comparing volume**.
+9. **Math grade 4: length units (km to mm), quadrilateral properties, ½ + ¼**.
+10. ~~Gan: numeral ↔ amount, comparing length/weight/volume, a short story to listen to with picture questions~~ (done 2026-11-28; also counting back, sharing equally, boy/girl "who said it?").
+
+Shared across grades: **the number line** (grades 1–4) and **reading numbers written in words** (grades 1–4) are missing everywhere and could be one generator with a range per grade.
+
+## Not a fit for the app (left out on purpose)
+Handwriting and copying letters, speaking and singing, reading aloud fluently, reading 20–30 books a year,
+writing texts, building or cutting shapes, Jewish sources (מקורות) — these need a teacher, paper or a microphone.
+
+## Sources
+- Math, new program: [grade 1](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/math/primary-school/math2023/Newprogramgrade1.pdf) · [grade 2](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/math/primary-school/math2023/Newprogramgrade2.pdf) · [grade 3](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/math/primary-school/math2023/Newprogramgrade3.pdf) · [grade 4](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/math/primary-school/math2023/Newprogramgrade4.pdf)
+- Math, preschool program: [number concept](https://meyda.education.gov.il/files/Tochniyot_Limudim/KdamYesodi/Math2.pdf) · [geometry](https://meyda.education.gov.il/files/Tochniyot_Limudim/KdamYesodi/Math3.pdf) · [quantitative concepts](https://meyda.education.gov.il/files/Tochniyot_Limudim/KdamYesodi/Math4.pdf) (these chapters are short; the gan goals here also rely on SPEC.md §8.2)
+- English: [English Curriculum 2020 for Elementary School](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/English/curriculum2020Elementary.pdf) · [Pre-Foundation guide](https://meyda.education.gov.il/files/Mazkirut_Pedagogit/English/prefoundationcando.pdf)
+- Hebrew: [gan to grade 2 program (2026)](https://meyda.education.gov.il/files/Pop/0files/ivrit_hinuch_leshoni/Yesodi/tohnit-limudim-safa.pdf) (it describes how reading develops; it doesn't list skills per grade) · [grades 1–6 program (2003)](https://meyda.education.gov.il/files/Curriculum/hebrew-1-6.pdf) (end-of-grade-2 and end-of-grade-4 goals)

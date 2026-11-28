@@ -1,5 +1,6 @@
 // Age 5 Math Curriculum: Quantity comparisons (< > =), Operations (+ -), Visual Counting & Addition,
-// Shapes & Solids, Coins, Patterns, Quick count (ten-frame)
+// Shapes & Solids, Coins, Patterns, Quick count (ten-frame), numeral ↔ amount, counting back,
+// comparing length / weight / volume, sharing equally
 import {
   generateAge5Comparison,
   generateAge5OperatorChoice,
@@ -13,6 +14,9 @@ import { generateAge5CoinRecognition, generateAge5CoinBuying } from '../../engin
 import { generateAge5Spatial } from '../../engine/spatial.js';
 import { generatePattern } from '../../engine/patterns.js';
 import { generateTenFrame } from '../../engine/tenFrame.js';
+import {
+  generateGanNumeralToAmount, generateGanCountBack, generateGanLength, generateGanWeight, generateGanVolume, generateGanSharing
+} from '../../engine/ganMath.js';
 
 // Two exercises are "the same question" when they have the same type and the same numbers/answer
 function questionKey(ex) {
@@ -39,7 +43,10 @@ export function getMathAge5Exercises(count = 20) {
     () => generatePattern,
     () => generateTenFrame,
     rotating(generateAge5ShapeMatch, generateAge5DrawnSolidMatch, generateAge5SolidMatch),
-    rotating(generateAge5CoinRecognition, generateAge5CoinBuying)
+    rotating(generateAge5CoinRecognition, generateAge5CoinBuying),
+    rotating(generateGanNumeralToAmount, generateGanCountBack),
+    rotating(generateGanLength, generateGanWeight, generateGanVolume),
+    () => generateGanSharing
   ];
 
   const used = new Set();
