@@ -2,6 +2,7 @@
 // grade 2 — fluent reading of niqqud text with comprehension, spelling of same-sound letters, morphology
 // (plurals, word families with a shared root).
 import { HEBREW_VOCABULARY_BANK, HEBREW_PLURALS } from '../age5/hebrew.js';
+import { generateGrade2PrefixLetters } from './hebrew12more.js';
 import { mixRound } from './roundUtils.js';
 import { shuffle } from '../../engine/random.js';
 
@@ -114,6 +115,36 @@ export const GRADE2_STORIES = [
       { prompt: 'מָה קָרָה לָאַרְנָב בַּדֶּרֶךְ?', options: ['הוּא נִרְדַּם', 'הוּא אָכַל גֶּזֶר', 'הוּא חָזַר הַבַּיְתָה'], correctIndex: 0 },
       { prompt: 'מִי נִצַּח בַּתַּחֲרוּת?', options: ['אַף אֶחָד', 'הָאַרְנָב', 'הַצָּב'], correctIndex: 2 }
     ]
+  },
+  {
+    id: 'heb_g2_story_garden',
+    title: 'הַגִּנָּה שֶׁל סָבָא',
+    text: 'סָבָא שֶׁל יוֹנָתָן שָׁתַל עַגְבָנִיּוֹת בַּגִּנָּה. כָּל בֹּקֶר יוֹנָתָן מַשְׁקֶה אוֹתָן בְּמַיִם. אַחֲרֵי חֹדֶשׁ הָעַגְבָנִיּוֹת הָיוּ אֲדֻמּוֹת, וְהֵם אָכְלוּ אוֹתָן בְּסָלָט.',
+    questions: [
+      { prompt: 'מָה שָׁתַל סָבָא?', options: ['עַגְבָנִיּוֹת', 'תַּפּוּחִים', 'פְּרָחִים'], correctIndex: 0 },
+      { prompt: 'מָה יוֹנָתָן עוֹשֶׂה כָּל בֹּקֶר?', options: ['קוֹטֵף פְּרָחִים', 'מַשְׁקֶה אֶת הָעַגְבָנִיּוֹת', 'הוֹלֵךְ לַיָּם'], correctIndex: 1 },
+      { prompt: 'מָה עָשׂוּ עִם הָעַגְבָנִיּוֹת?', options: ['מָכְרוּ אוֹתָן', 'נָתְנוּ אוֹתָן לַשְּׁכֵנִים', 'אָכְלוּ אוֹתָן בְּסָלָט'], correctIndex: 2 }
+    ]
+  },
+  {
+    id: 'heb_g2_story_hat',
+    title: 'הַכּוֹבַע שֶׁל מִיכַל',
+    text: 'מִיכַל חִפְּשָׂה אֶת הַכּוֹבַע הַכָּחֹל שֶׁלָּהּ. הִיא חִפְּשָׂה בַּחֶדֶר וּבַמִּטְבָּח, אֲבָל לֹא מָצְאָה. בַּסּוֹף הַכֶּלֶב הֵבִיא אֶת הַכּוֹבַע מֵהֶחָצֵר.',
+    questions: [
+      { prompt: 'מָה מִיכַל חִפְּשָׂה?', options: ['נַעֲלַיִם', 'כּוֹבַע', 'תִּיק'], correctIndex: 1 },
+      { prompt: 'מָה הַצֶּבַע שֶׁל הַכּוֹבַע?', options: ['כָּחֹל', 'אָדֹם', 'יָרֹק'], correctIndex: 0 },
+      { prompt: 'מִי מָצָא אֶת הַכּוֹבַע?', options: ['אִמָּא', 'מִיכַל', 'הַכֶּלֶב'], correctIndex: 2 }
+    ]
+  },
+  {
+    id: 'heb_g2_story_bus',
+    title: 'נְסִיעָה לְסַבְתָּא',
+    text: 'בְּיוֹם שִׁשִּׁי אוֹרִי וְאִמָּא נָסְעוּ לְסַבְתָּא בְּאוֹטוֹבּוּס. הַנְּסִיעָה הָיְתָה אֲרֻכָּה, וְאוֹרִי קָרָא סֵפֶר. סַבְתָּא חִכְּתָה לָהֶם בַּתַּחֲנָה עִם עוּגִיּוֹת.',
+    questions: [
+      { prompt: 'אֵיךְ הֵם נָסְעוּ לְסַבְתָּא?', options: ['בְּאוֹטוֹבּוּס', 'בָּרַכֶּבֶת', 'בְּמוֹנִית'], correctIndex: 0 },
+      { prompt: 'מָה אוֹרִי עָשָׂה בַּנְּסִיעָה?', options: ['יָשַׁן', 'קָרָא סֵפֶר', 'שָׁר שִׁירִים'], correctIndex: 1 },
+      { prompt: 'מָה הָיָה לְסַבְתָּא בַּתַּחֲנָה?', options: ['פְּרָחִים', 'מַתָּנָה', 'עוּגִיּוֹת'], correctIndex: 2 }
+    ]
   }
 ];
 
@@ -216,7 +247,7 @@ export function generateGrade2WordFamily() {
 }
 
 export function getHebrewGrade2Exercises(count = 20) {
-  // The 9 story questions are spread through the round; generated questions fill the rest
+  // 6 of the story questions are spread through the round; generated questions fill the rest
   const stories = shuffle(storyQuestions()).slice(0, Math.min(6, count));
-  return mixRound(count, [generateGrade2Spelling, generateGrade2Plural, generateGrade2WordFamily], stories);
+  return mixRound(count, [generateGrade2Spelling, generateGrade2Plural, generateGrade2PrefixLetters, generateGrade2WordFamily], stories);
 }

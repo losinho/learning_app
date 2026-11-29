@@ -3,6 +3,7 @@
 // that sound the same, and READS niqqud words and short sentences (no audio for the word itself —
 // reading is the task). Reuses the gan word bank (src/data/age5/hebrew.js).
 import { HEBREW_VOCABULARY_BANK, generateMissingFirstLetter } from '../age5/hebrew.js';
+import { generateGrade1FinalLetter, generateGrade1ShortText } from './hebrew12more.js';
 import { mixRound } from './roundUtils.js';
 import { shuffle } from '../../engine/random.js';
 
@@ -233,6 +234,8 @@ export function getHebrewGrade1Exercises(count = 20) {
     generateGrade1SameSound,
     generateGrade1ReadCarefully,
     generateMissingFirstLetter,
-    generateGrade1Sentence
+    generateGrade1FinalLetter,
+    generateGrade1Sentence,
+    generateGrade1ShortText
   ]);
 }

@@ -52,8 +52,8 @@ Optional: classroom actions ("clap", "jump", "sit down") with a picture of the a
 | Expected | App |
 |---|---|
 | Decoding with niqqud: syllables, same-sound vowels, reading words and sentences, building words | ✅ |
-| **Reading a short text and answering questions** (not just one sentence) | ❌ ⭐ (grade 2 has 3 stories; grade 1 has none) |
-| Final letters ך ם ן ף ץ: when to use which | ❌ ⭐ |
+| Reading a short text and answering questions (not just one sentence) | ✅ 5 short niqqud texts × 2 questions (2026-11-29) |
+| Final letters ך ם ן ף ץ: when to use which | ✅ spelling choice and "which letter is missing at the end" (2026-11-29) |
 | Full stop and question mark (needed by the end of grade 2) | ❌ |
 | Writing a heard word (dictation by tapping letters + niqqud) | 🟡 "בונים מילה" builds from syllables, not letters |
 
@@ -61,17 +61,17 @@ Optional: classroom actions ("clap", "jump", "sit down") with a picture of the a
 | Topic (hours) | App |
 |---|---|
 | Numbers to 100 (45 h): counting, sequences of +2/+5/+10, comparing in words | ✅ |
-| **Number line**: place a number, find a misplaced one | ❌ ⭐ |
+| Number line: which number does the arrow show (0–100, and 0–20 in steps of 2) | ✅ (2026-11-29) · placing a number, finding a misplaced one ❌ |
 | Reading number names (e.g. "ארבעים ושבע" → 47) | ❌ |
 | Estimating and counting up to 100 objects (grouping by 10) | 🟡 counting goes to 20 only |
 | Operations (45 h): adding and subtracting within 20, missing number | ✅ |
-| **Word problems with pictures** ("8 flowers, some yellow, some red…") | ❌ ⭐ |
+| Word problems with pictures, within 20 | ✅ add, take away, compare (2026-11-29) |
 | Shapes (13 h): polygon or not, sides and corners | ✅ (in the uncommitted geometry work) |
 | Line symmetry, sorting shapes, splitting and joining shapes | ❌ |
 | Maps and relative position | ❌ |
 | Length (15 h): comparing, ruler in cm | ✅ |
-| Time (5 h): clock in whole hours | ✅ · **how long something lasts in whole hours** ❌ |
-| **Data (3 h): reading a bar chart or pictogram** | ❌ ⭐ (the grade-3 chart generator could be reused with small numbers) |
+| Time (5 h): clock in whole hours | ✅ · how long in whole hours, and "what time in 2 hours" ✅ (2026-11-29) |
+| Data (3 h): reading a picture graph (each picture = 1) | ✅ most/least, how many, how many more (2026-11-29) |
 
 ### English
 No official program. Uses the gan English plus "find it in the picture". Nothing is missing.
@@ -84,9 +84,9 @@ No official program. Uses the gan English plus "find it in the picture". Nothing
 | Expected (by the end of grade 2: fluent, accurate niqqud reading) | App |
 |---|---|
 | Spelling same-sound letters (ס/שׂ, ת/ט, כ/ק, א/ע, ח/כ) | ✅ |
-| Reading comprehension | 🟡 only 3 short stories × 3 questions, so they repeat fast ⭐ (more stories, including informational text and instructions) |
+| Reading comprehension | ✅ 6 short stories × 3 questions (3 added 2026-11-29) · informational text and instructions ❌ |
 | Plurals, word families (shared root) | ✅ |
-| **Prefix letters** (ו/ה/ב/כ/ל/מ/ש): "בַּבַּיִת = בְּ + בַּיִת" | ❌ ⭐ |
+| Prefix letters (ו/ה/ב/ל/מ/ש): "וּבַבַּיִת → בַּיִת" | ✅ 12 words, the trap keeps one prefix (2026-11-29) · כ not yet |
 | Masculine and feminine, agreement | ❌ (only grades 3–4 have it) |
 | Letter order (alphabet order) | ❌ |
 | Full stop, question mark | ❌ |
@@ -96,16 +96,16 @@ No official program. Uses the gan English plus "find it in the picture". Nothing
 | Topic (hours) | App |
 |---|---|
 | Numbers to 1,000 (20 h): place value, comparing with < > = | ✅ |
-| Reading and writing numbers in words, number line to 1,000 | ❌ |
+| Number line to 1,000 (steps of 10) and 0–100 (steps of 5/10) | ✅ (2026-11-29) · numbers in words ❌ |
 | Skip counting by 10/20/50/100, sequences to 1,000, finding the mistake in a sequence | ❌ (grade-1 sequences stay within 100) |
 | Operations (65 h): adding and subtracting within 100 (also in columns), ×2/×4/×5/×10 facts, equal groups, half | ✅ |
 | Properties of 0 and 1 in × and ÷; adding and subtracting as opposite operations | ❌ (a grade-3 generator exists) |
-| **Money: can I buy these two things? How much change?** | ❌ ⭐ |
+| Money: how much are these coins and bills, how much change | ✅ (2026-11-29) · "can I buy these two things?" ❌ |
 | Shapes (8 h): kinds of triangles, right angle | ✅ (uncommitted) |
 | Length (10 h): ruler, perimeter | ✅ (uncommitted) · the metre ❌ |
 | Solids and volume (10 h): naming solids, faces/edges/corners | ✅ (uncommitted) · **comparing volume (which holds more)** ❌ |
-| Time (5 h): analog clock with half hours | ✅ · **digital clock** ❌ · **how long in half hours** ❌ |
-| **Data (10 h!): table, bar chart, pictogram** | ❌ ⭐ the biggest grade-2 gap |
+| Time (5 h): analog clock with half hours | ✅ · digital → analog clock ✅ (2026-11-29) · how long in half hours ❌ |
+| Data (10 h): bar chart | ✅ most/least, how many, how many more, total (2026-11-29) · tables and pictograms ❌ |
 
 ### English
 No official program. Gan English, picture scenes and the new "orange book" phrases. Nothing is missing.
@@ -208,18 +208,18 @@ Same as grade 3 above (one shared pool). Grade 4 should get the harder half: ver
 
 ## Top 10 next steps (value ÷ effort)
 
-1. **Data charts for grades 1–2** (bar chart, pictogram, table): reuse the grade-3 chart generator with small numbers. Grade 2 gives it 10 hours, and the app has nothing.
+1. ~~Data charts for grades 1–2~~ (done 2026-11-29: picture graph in grade 1, bar chart in grade 2; tables still open).
 2. ~~Division with remainder in grade 3~~ (done 2026-11-29).
-3. **Word problems for grades 1, 2 and 4**: generated from templates, with pictures in grade 1. (Grade 3 done 2026-11-29.)
+3. **Word problems for grade 4**: generated from templates. (Grades 1–3 done 2026-11-29.)
 4. **English grade 4: there is/are, can/can't, prepositions of place, short illustrated stories**.
 5. ~~English grade 3: rhymes, sight words, days and numbers by ear~~ (done 2026-11-29).
 6. ~~Hebrew grades 3–4: synonyms and opposites, verb tenses, main-idea questions~~ (done 2026-11-29; persons, poetry and idioms still open).
-7. **Hebrew grades 1–2: final letters, prefix letters (ו/ה/ב/ל/מ/ש), more short stories with questions**.
-8. **Math grade 2: money (buy two things, change), digital clock, comparing volume**.
+7. ~~Hebrew grades 1–2: final letters, prefix letters, more short stories with questions~~ (done 2026-11-29).
+8. **Math grade 2: comparing volume, "can I buy both?"** (money sums, change and the digital clock done 2026-11-29).
 9. **Math grade 4: length units (km to mm), quadrilateral properties, ½ + ¼**.
 10. ~~Gan: numeral ↔ amount, comparing length/weight/volume, a short story to listen to with picture questions~~ (done 2026-11-28; also counting back, sharing equally, boy/girl "who said it?").
 
-Shared across grades: **the number line** (grades 1–4) and **reading numbers written in words** (grades 1–4) are missing everywhere and could be one generator with a range per grade.
+Shared across grades: **reading numbers written in words** (grades 1–4) is missing everywhere and could be one generator with a range per grade. The number line is done for grades 1–2 (grade 3 has it for rounding).
 
 ## Not a fit for the app (left out on purpose)
 Handwriting and copying letters, speaking and singing, reading aloud fluently, reading 20–30 books a year,
