@@ -289,11 +289,15 @@ export function renderExerciseCard(container, exercise, onComplete) {
       `;
       break;
 
-    case 'reading_comprehension_question':
+    case 'reading_comprehension_question': {
+      // English passages (grade 4 stories) read left-to-right; `passagePicture` is shown above the text
+      const passageLtr = exercise.category === 'english';
+      const align = passageLtr ? 'text-left' : 'text-right';
       exerciseBodyHtml = `
         <div class="flex flex-col gap-5 my-2">
+          ${exercise.passagePicture ? `<div class="text-center text-5xl sm:text-6xl leading-tight" dir="ltr">${exercise.passagePicture}</div>` : ''}
           <!-- Passage Scrollable Box -->
-          <div class="passage-box p-5 max-h-56 overflow-y-auto shadow-inner text-right relative">
+          <div class="passage-box p-5 max-h-56 overflow-y-auto shadow-inner ${align} relative" dir="${passageLtr ? 'ltr' : 'rtl'}">
             <div class="flex items-center justify-between mb-2 border-b border-amber-200 pb-2">
               <h4 class="font-extrabold text-amber-900 text-lg flex items-center gap-2">
                 <span>📜</span> ${exercise.passageTitle}
@@ -308,7 +312,7 @@ export function renderExerciseCard(container, exercise, onComplete) {
           <!-- Question Prompt -->
           <div class="bg-indigo-50 border-2 border-indigo-200 p-4 rounded-2xl">
             <div class="text-xs font-bold text-indigo-700 mb-1">שאלה:</div>
-            <div class="text-lg sm:text-xl font-extrabold text-indigo-950">${exercise.prompt}</div>
+            <div class="text-lg sm:text-xl font-extrabold text-indigo-950 ${align}" dir="${passageLtr ? 'ltr' : 'rtl'}">${exercise.prompt}</div>
           </div>
 
           <!-- Options List -->
@@ -316,7 +320,8 @@ export function renderExerciseCard(container, exercise, onComplete) {
             ${exercise.options.map(opt => `
               <button 
                 data-id="${opt.id}" 
-                class="reading-opt-btn btn-tactile p-3.5 sm:p-4 text-right rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 font-bold text-base sm:text-lg text-slate-800 flex items-center justify-between cursor-pointer">
+                dir="${passageLtr ? 'ltr' : 'rtl'}"
+                class="reading-opt-btn btn-tactile p-3.5 sm:p-4 ${align} rounded-2xl border-2 border-slate-200 bg-white hover:bg-slate-50 font-bold text-base sm:text-lg text-slate-800 flex items-center justify-between cursor-pointer">
                 <span>${opt.label}</span>
                 <span class="opt-indicator text-lg opacity-40">⚪</span>
               </button>
@@ -325,6 +330,7 @@ export function renderExerciseCard(container, exercise, onComplete) {
         </div>
       `;
       break;
+    }
 
     case 'fill_in_blank':
       exerciseBodyHtml = `
@@ -546,9 +552,9 @@ export function renderExerciseCard(container, exercise, onComplete) {
     passageSpeakBtn.addEventListener('click', () => {
       sfx.playClick();
       passageSpeakBtn.classList.add('animate-pulse', 'bg-amber-300');
-      speech.speakHebrew(exercise.passageText, () => {
-        passageSpeakBtn.classList.remove('animate-pulse', 'bg-amber-300');
-      });
+      const done = () => passageSpeakBtn.classList.remove('animate-pulse', 'bg-amber-300');
+      if (exercise.category === 'english') speech.speakEnglish(exercise.passageText, done);
+      else speech.speakHebrew(exercise.passageText, done);
     });
   }
 

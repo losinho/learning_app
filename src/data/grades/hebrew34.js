@@ -4,7 +4,7 @@
 // verb tenses, and main idea vs. details (hebrew34more.js).
 import { hebrewAge8_9ReadingPassages, hebrewAge8_9Grammar } from '../age8_9/hebrew.js';
 import { mixRound } from './roundUtils.js';
-import { generateSynonymOpposite, generateVerbTense, generateMainIdea } from './hebrew34more.js';
+import { generateSynonymOpposite, generateVerbTense, generateMainIdea, generatePrepositionEnding, generateIdiom } from './hebrew34more.js';
 import { shuffle } from '../../engine/random.js';
 
 function pickRandom(arr) {
@@ -144,6 +144,7 @@ function curatedItems() {
 export function getHebrewGrades3And4Exercises(count = 20) {
   const curated = shuffle(curatedItems()).slice(0, Math.ceil(count / 2));
   return mixRound(count, [
-    generateAgreement, generateSynonymOpposite, generateNumberWords, generateVerbTense, generateConstruct, generateMainIdea
+    generateAgreement, generateSynonymOpposite, generateNumberWords, generateVerbTense, generateConstruct, generateMainIdea,
+    generatePrepositionEnding, generateIdiom
   ], curated);
 }

@@ -1,7 +1,9 @@
 // Grade 4 English (כיתה ד' — A1 / Band I). Curated items (src/data/age8_9/english.js) plus generated
 // grammar and vocabulary questions: be (am/is/are), have/has, a/an, present simple with he/she (-s),
 // opposites, plural nouns (regular and irregular). Answers are text only — the child reads.
+// Also (english4more.js): there is/are, can/can't, prepositions of place, short illustrated stories.
 import { englishAge8_9Exercises } from '../age8_9/english.js';
+import { generateThereIsAre, generateCanCant, generatePrepositionPlace, generateEnglishStory } from './english4more.js';
 import { mixRound } from './roundUtils.js';
 import { shuffle } from '../../engine/random.js';
 
@@ -193,5 +195,8 @@ export function generatePlural() {
 // About half the round from the curated items (a different sample each round), half generated
 export function getEnglishGrade4Exercises(count = 20) {
   const curated = shuffle(englishAge8_9Exercises).slice(0, Math.ceil(count / 2));
-  return mixRound(count, [generateBeVerb, generatePlural, generateHaveHas, generateOpposite, generatePresentSimple, generateAAn], curated);
+  return mixRound(count, [
+    generateBeVerb, generateEnglishStory, generatePlural, generateThereIsAre, generateHaveHas, generateCanCant,
+    generateOpposite, generatePrepositionPlace, generatePresentSimple, generateEnglishStory, generateAAn
+  ], curated);
 }

@@ -2,6 +2,7 @@
 //  - מילים נרדפות והפכים: "הבחנה בקשרי משמעות בין מילים – נרדפות והפיכות"
 //  - זמני הפועל: "זיהוי ושימוש תקין בתצורת פעלים בזמנים שונים" (past / present / future, by a time word)
 //  - רעיון מרכזי: "זיהוי הרעיונות העיקריים בטקסט והבחנה בין הפרטים החשובים לאלה שאינם חשובים"
+//  - מילות יחס בנטייה (של + אנחנו = שלנו) and ביטויים (what an idiom means, against its literal reading)
 // Written without niqqud (full spelling), the way grades 3–4 move on to reading unvocalized text.
 import { shuffle } from '../../engine/random.js';
 
@@ -156,4 +157,81 @@ export function generateMainIdea() {
       [String(options.indexOf(off))]: `על "${off}" לא כתוב בקטע בכלל.`
     }
   };
+}
+
+// ---- 4. Prepositions with endings: של + אנחנו = שלנו ----
+// "נטיית מילות יחס": the forms for אני, אתה, הוא, היא, אנחנו, הם
+const PERSONS = ['אני', 'אתה', 'הוא', 'היא', 'אנחנו', 'הם'];
+const PREPOSITIONS = {
+  'של': ['שלי', 'שלך', 'שלו', 'שלה', 'שלנו', 'שלהם'],
+  'ל': ['לי', 'לך', 'לו', 'לה', 'לנו', 'להם'],
+  'עם': ['איתי', 'איתך', 'איתו', 'איתה', 'איתנו', 'איתם'],
+  'את': ['אותי', 'אותך', 'אותו', 'אותה', 'אותנו', 'אותם'],
+  'ב': ['בי', 'בך', 'בו', 'בה', 'בנו', 'בהם']
+};
+// Sentences with a blank; [preposition, sentence] — the person is given in brackets
+const PREP_SENTENCES = [
+  ['של', 'הכלב ___ אוהב לשחק בכדור.'],
+  ['של', 'זה הבית ___.'],
+  ['ל', 'המורה נתנה ___ ספר חדש.'],
+  ['ל', 'סבתא סיפרה ___ סיפור.'],
+  ['עם', 'מי רוצה לשחק ___?'],
+  ['עם', 'החברים הלכו ___ לים.'],
+  ['את', 'אמא חיבקה ___ חזק.'],
+  ['את', 'המורה שאלה ___ שאלה קשה.'],
+  ['ב', 'המורה בחרה ___ לקרוא בטקס.']
+];
+
+export function generatePrepositionEnding() {
+  const [prep, sentence] = pickRandom(PREP_SENTENCES);
+  const p = Math.floor(Math.random() * PERSONS.length);
+  const forms = PREPOSITIONS[prep];
+  const correct = forms[p];
+  // Traps: another person of the same preposition (שלו / שלה, שלנו / שלהם are the usual mix-ups)
+  const near = { 2: 3, 3: 2, 4: 5, 5: 4, 0: 4, 1: 0 }[p];
+  const wrong = [forms[near], pickRandom(forms.filter((_, i) => i !== p && i !== near))];
+  return textQuestion({
+    id: `heb_34_prep_${prep}_${p}_${sentence.length}`,
+    title: 'לשון: מילות יחס בנטייה',
+    instructionHebrew: `השלימו את המשפט: ${prep} + ${PERSONS[p]} = ?`,
+    targetWordVocalized: `${sentence.replace('___', `___ (${prep} + ${PERSONS[p]})`)}`,
+    correct,
+    wrong,
+    feedbackNote: `${prep} + ${PERSONS[p]} = ${correct} · ${sentence.replace('___', correct)}`
+  });
+}
+
+// ---- 5. Idioms: what does the expression mean? ----
+// [idiom, meaning, the literal (wrong) reading]
+const IDIOMS = [
+  ['נפל לו האסימון', 'הוא סוף-סוף הבין', 'מטבע נפל לו מהכיס'],
+  ['שבר את הראש', 'חשב הרבה על בעיה קשה', 'קיבל מכה בראש'],
+  ['על קצה המזלג', 'בקצרה, רק מעט', 'אכל מהמזלג'],
+  ['יצא מהכלים', 'כעס מאוד', 'יצא מהמטבח'],
+  ['בשתי ידיים', 'בשמחה, בהסכמה מלאה', 'החזיק משהו בשתי הידיים'],
+  ['עם הראש בעננים', 'חולם ולא מרוכז', 'טס במטוס גבוה'],
+  ['עלה לו על העצבים', 'הרגיז אותו', 'טיפס עליו'],
+  ['פתח דף חדש', 'התחיל מחדש, בלי ריבים מהעבר', 'קנה מחברת חדשה'],
+  ['נשאר עם פה פתוח', 'הופתע מאוד', 'הלך לרופא שיניים'],
+  ['עשה אוזן ערלה', 'התעלם, לא הקשיב', 'כאבה לו האוזן'],
+  ['ראש גדול', 'עושה יותר ממה שמבקשים ממנו', 'יש לו כובע גדול'],
+  ['הכה גלים', 'כולם דיברו על זה', 'שחה בים סוער']
+];
+
+export function generateIdiom() {
+  const i = Math.floor(Math.random() * IDIOMS.length);
+  const [idiom, meaning, literal] = IDIOMS[i];
+  const other = pickRandom(IDIOMS.filter((_, k) => k !== i))[1];
+  const ex = textQuestion({
+    id: `heb_34_idiom_${i}`,
+    title: 'ביטויים',
+    instructionHebrew: `מה פירוש הביטוי "${idiom}"?`,
+    targetWordVocalized: `"${idiom}"`,
+    correct: meaning,
+    wrong: [literal, other],
+    feedbackNote: `"${idiom}" = ${meaning}`
+  });
+  ex.bigLabels = false; // the meanings are short sentences
+  ex.mistakes = { [literal]: 'זו המשמעות המילולית. ביטוי אומר משהו אחר ממה שכתוב בו מילה במילה.' };
+  return ex;
 }

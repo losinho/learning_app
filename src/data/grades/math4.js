@@ -2,7 +2,8 @@
 // long multiplication (incl. two-digit × two-digit) and estimation, long division (with and without
 // remainder), properties of 0 and 1, fractions (parts of a shape, on the number line, of a quantity,
 // equivalent, comparing, adding/subtracting with equal denominators, whole × fraction), quadrilaterals,
-// parallel/perpendicular lines, rectangle area and perimeter, the calendar, pie charts and bar charts.
+// parallel/perpendicular lines, rectangle area and perimeter, the calendar, pie charts and bar charts;
+// multi-step word problems, ½ + ¼, quadrilateral properties, diagonals, length units (grade4_more.js).
 import {
   generateGrade4Multiplication,
   generateGrade4LongDivision,
@@ -19,6 +20,10 @@ import {
   generateGrade4MultEstimate, generateGrade4ZeroOne, generateGrade4Rounding, generateGrade4Compare,
   generateGrade4Quadrilateral, generateGrade4Lines, generateGrade4Calendar, generateGrade4PieChart
 } from '../../engine/grade4_math.js';
+import {
+  generateGrade4WordProblem, generateGrade4FractionUnlike, generateGrade4QuadProperty, generateGrade4Diagonals,
+  generateGrade4LengthUnits
+} from '../../engine/grade4_more.js';
 import { mathAge8_9CuratedExercises } from '../age8_9/math.js';
 import { mixRound } from './roundUtils.js';
 import { shuffle } from '../../engine/random.js';
@@ -47,7 +52,12 @@ export function getMathGrade4Exercises(count = 20) {
     generateGrade4Quadrilateral,
     generateGrade4Lines,
     generateGrade4Calendar,
-    generateGrade4PieChart
+    generateGrade4PieChart,
+    generateGrade4WordProblem,
+    generateGrade4FractionUnlike,
+    generateGrade4QuadProperty,
+    generateGrade4Diagonals,
+    generateGrade4LengthUnits
   ]);
   const curated = mathAge8_9CuratedExercises.filter(ex => ex.grade === '4');
   return mixRound(count, generators, curated);

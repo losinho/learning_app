@@ -124,11 +124,11 @@ No official program. Gan English, picture scenes and the new "orange book" phras
 | Root, gender/number agreement, number words, construct state (סמיכות) | ✅ |
 | Singular/plural **exceptions and the dual form** (עיניים, אופניים) | ❌ |
 | Verb tenses (הלך / הולך / ילך by a time word) | ✅ "זמני הפועל" · persons (הלכתי / הלכת) ❌ |
-| Prepositions with endings (לי, לך, שלו, איתנו) | ❌ |
+| Prepositions with endings (לי, לך, שלו, איתנו) | ✅ "מילות יחס בנטייה" (2026-11-29) |
 | ה הידיעה and ו החיבור | ❌ |
 | Linking words (אבל, כי, לכן) | ❌ |
 | Synonyms and opposites | ✅ "מילים נרדפות", "מילים הפוכות" (30 words) |
-| Common expressions, idioms, proverbs | ❌ |
+| Common expressions, idioms, proverbs | ✅ idioms: "ביטויים" (12) · proverbs ❌ |
 | Punctuation: comma and quotation marks | ❌ |
 | Alphabet order and looking up a word in a dictionary | ❌ |
 | Spelling ("כתיבה בכתיב נכון") | ❌ for grades 3–4 |
@@ -168,7 +168,7 @@ No official program. Gan English, picture scenes and the new "orange book" phras
 ## כיתה ד׳ (grade 4)
 
 ### Hebrew
-Same as grade 3 above (one shared pool). Grade 4 should get the harder half: verb tenses, prepositions with endings, idioms, poetry.
+Same as grade 3 above (one shared pool). Added 2026-11-29 to that pool: prepositions with endings (של + אנחנו = שלנו, also ל, עם, את, ב) and idioms (12, with the literal reading as the trap). Poetry is still open.
 
 ### Math (the old program applies this year; the new one from next year (תשפ"ח). They are close.)
 | Topic (hours) | App |
@@ -177,15 +177,15 @@ Same as grade 3 above (one shared pool). Grade 4 should get the harder half: ver
 | Reading/writing big numbers in words; the number line in thousands | ❌ |
 | Operations (35 h): long ×, long ÷, 2-digit × 2-digit, estimating, divisibility by 3/6/9, remainders | ✅ |
 | Order of operations with brackets in big numbers; "make the biggest/smallest result" puzzles | ❌ |
-| **Word problems (multi-step)** | ❌ ⭐ |
+| Word problems (multi-step) | ✅ 6 generated story types, 2–3 steps (2026-11-29) |
 | Fractions (35 h): part of a whole, of an amount, on the number line, comparing, equivalent, + − with equal denominators, whole × fraction | ✅ |
-| **Adding fractions when one denominator is a multiple of the other (½ + ¼)** | ❌ ⭐ |
+| Adding and subtracting fractions when one denominator is a multiple of the other (½ + ¼) | ✅ (2026-11-29) |
 | Fractions bigger than 1 and mixed numbers | 🟡 |
 | Geometry (35 h): parallel/perpendicular, naming quadrilaterals, rectangle area and perimeter | ✅ |
-| **Properties of square, rectangle, rhombus, parallelogram, trapezoid** (sides, angles, diagonals, symmetry) | 🟡 naming only ⭐ |
-| Diagonals (how many from one corner?) | ❌ |
+| Properties of square, rectangle, rhombus, parallelogram, trapezoid (sides, angles, diagonals) | ✅ "which shape always…" and true/false (2026-11-29) · symmetry ❌ |
+| Diagonals (how many from one corner?) | ✅ (2026-11-29) |
 | Perimeter of any quadrilateral | 🟡 rectangle only |
-| **Length units: km, m, dm, cm, mm** | ❌ ⭐ |
+| Length units: km, m, dm, cm, mm | ✅ converting, and which unit fits (2026-11-29) |
 | Calendar, time in months/weeks/days | ✅ |
 | Data (8 h): pie chart, tables, pictograms | ✅ |
 
@@ -193,10 +193,10 @@ Same as grade 3 above (one shared pool). Grade 4 should get the harder half: ver
 | Can-do / structure (grade 4 is mostly understanding, not producing) | App |
 |---|---|
 | am/is/are, have/has, a/an, present simple, plurals, opposites | ✅ |
-| **Reading short texts / illustrated stories with questions** | ❌ ⭐ the biggest grade-4 gap |
-| **There is / there are** | ❌ ⭐ |
-| **can / can't** (ability) | ❌ ⭐ |
-| **Prepositions of place (in, on, under, next to)** | ❌ ⭐ (the gan "position" pictures could be reused) |
+| Reading short texts / illustrated stories with questions | ✅ 5 stories × 3 questions, with a picture and 🔊 (2026-11-29) |
+| There is / there are | ✅ with a picture to count (2026-11-29) |
+| can / can't (ability) | ✅ animals (2026-11-29) |
+| Prepositions of place (in, on, under, next to) | ✅ picture scenes (2026-11-29) |
 | Wh-questions (what, where, who, how many) | 🟡 3 fixed Q&A items |
 | Imperatives, "Let's…" | ❌ |
 | Present progressive (he is running), seeing it and understanding it | ❌ |
@@ -210,13 +210,13 @@ Same as grade 3 above (one shared pool). Grade 4 should get the harder half: ver
 
 1. ~~Data charts for grades 1–2~~ (done 2026-11-29: picture graph in grade 1, bar chart in grade 2; tables still open).
 2. ~~Division with remainder in grade 3~~ (done 2026-11-29).
-3. **Word problems for grade 4**: generated from templates. (Grades 1–3 done 2026-11-29.)
-4. **English grade 4: there is/are, can/can't, prepositions of place, short illustrated stories**.
+3. ~~Word problems for grades 1–4~~ (done 2026-11-29).
+4. ~~English grade 4: there is/are, can/can't, prepositions of place, short illustrated stories~~ (done 2026-11-29).
 5. ~~English grade 3: rhymes, sight words, days and numbers by ear~~ (done 2026-11-29).
 6. ~~Hebrew grades 3–4: synonyms and opposites, verb tenses, main-idea questions~~ (done 2026-11-29; persons, poetry and idioms still open).
 7. ~~Hebrew grades 1–2: final letters, prefix letters, more short stories with questions~~ (done 2026-11-29).
 8. **Math grade 2: comparing volume, "can I buy both?"** (money sums, change and the digital clock done 2026-11-29).
-9. **Math grade 4: length units (km to mm), quadrilateral properties, ½ + ¼**.
+9. ~~Math grade 4: length units, quadrilateral properties, ½ + ¼~~ (done 2026-11-29; also diagonals).
 10. ~~Gan: numeral ↔ amount, comparing length/weight/volume, a short story to listen to with picture questions~~ (done 2026-11-28; also counting back, sharing equally, boy/girl "who said it?").
 
 Shared across grades: **reading numbers written in words** (grades 1–4) is missing everywhere and could be one generator with a range per grade. The number line is done for grades 1–2 (grade 3 has it for rounding).
