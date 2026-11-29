@@ -401,8 +401,9 @@ export function generatePluralMatch() {
 
   const one = item => ({ id: `one_${item.word}`, emoji: item.emoji });
   const many = item => ({ id: `many_${item.word}`, emoji: `<span style="font-size:0.45em">${item.emoji.repeat(3)}</span>` });
-  // Always one and many of the target, plus the other animal/object in the asked number
-  const options = shuffle([one(target), many(target), askPlural ? many(other) : one(other)]);
+  // One and many of BOTH the target and another animal/object (2×2). With only one picture of the other thing,
+  // two of three answers were the target, which gave away which thing the word means without understanding it.
+  const options = shuffle([one(target), many(target), one(other), many(other)]);
   const word = askPlural ? plural : target.word;
 
   return {

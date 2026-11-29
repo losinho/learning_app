@@ -118,16 +118,16 @@ No official program. Gan English, picture scenes and the new "orange book" phras
 | Expected | App |
 |---|---|
 | Reading comprehension of informational texts | 🟡 3 passages × 4 questions (repeats quickly) |
-| **Main idea vs. details** | ❌ ⭐ |
+| Main idea vs. details | ✅ "רעיון מרכזי" (8 short paragraphs: pick the title for the whole paragraph, not a detail) |
 | **Poetry: rhyme, rhythm, repetition, meaning** | ❌ |
 | Following written instructions; getting information from a map, caption or picture | ❌ |
 | Root, gender/number agreement, number words, construct state (סמיכות) | ✅ |
 | Singular/plural **exceptions and the dual form** (עיניים, אופניים) | ❌ |
-| **Verb tenses and persons** (הלכתי / הולך / אלך) | ❌ ⭐ |
+| Verb tenses (הלך / הולך / ילך by a time word) | ✅ "זמני הפועל" · persons (הלכתי / הלכת) ❌ |
 | Prepositions with endings (לי, לך, שלו, איתנו) | ❌ |
 | ה הידיעה and ו החיבור | ❌ |
 | Linking words (אבל, כי, לכן) | ❌ |
-| **Synonyms and opposites** | ❌ ⭐ (easy to build) |
+| Synonyms and opposites | ✅ "מילים נרדפות", "מילים הפוכות" (30 words) |
 | Common expressions, idioms, proverbs | ❌ |
 | Punctuation: comma and quotation marks | ❌ |
 | Alphabet order and looking up a word in a dictionary | ❌ |
@@ -139,25 +139,25 @@ No official program. Gan English, picture scenes and the new "orange book" phras
 | Numbers to 10,000 (25 h): place value, comparing, ×10/×100, rounding, sequences | ✅ |
 | Reading and writing numbers in words; the number line | ❌ |
 | Operations (75 h): columns, multiplication table, order of operations, brackets, equations, distributive law, ×/÷ by tens and hundreds | ✅ |
-| **Division with remainder within the multiplication table** | 🟡 built, but only offered in grade 4 rounds ⭐ (just add it to grade 3) |
-| Divisibility by 2, 5 and 10; even/odd | ❌ |
+| Division with remainder within the multiplication table | ✅ now in grade 3 rounds too |
+| Divisibility by 2, 5 and 10; even/odd | ✅ "סימני התחלקות", "זוגי או אי-זוגי?" |
 | Dividing a 2-digit number by splitting it (84 ÷ 4 = 80 ÷ 4 + 4 ÷ 4) | ❌ |
-| **Word problems (two steps)** | 🟡 only 3 fixed items ⭐ |
+| Word problems (two steps) | ✅ 7 generated story types (1 per round, plus the 3 fixed ones) |
 | Angles, triangles by angles and by sides | ✅ |
 | Area (10 h): unit squares, comparing | ✅ · cm² vs m² ❌ · area vs perimeter 🟡 |
 | **Boxes and cubes (5 h): nets of a box, cube vs. box** | ❌ |
 | Time (5 h): analog clock to the minute, how long | ✅ · digital clock ❌ |
 | Data (10 h): tables, pictograms | ✅ |
-| Money: shekels ↔ agorot | ❌ |
+| Money: shekels ↔ agorot | ✅ "שקלים ואגורות" |
 
 ### English (Pre-A1, "Pre-foundation", Pre Band I ≈ 200 words)
 | Can-do | App |
 |---|---|
 | Match a word to a picture, upper/lower-case letters, read short sentences | ✅ |
 | First letter sound, missing letter, building a word | ✅ |
-| **Phonemic awareness: rhymes (cat/hat), word families (-at, -an), blending sounds (/c/ /a/ /t/ → cat), the odd sound out** | ❌ ⭐ |
-| **Sight words** (the, is, I, a, you, can, have…) | ❌ ⭐ |
-| **Numbers, days of the week, prices and dates by ear** | ❌ (no days or months in the word bank) |
+| Rhymes (cat / hat) | ✅ "Rhymes" (12 rhyming families with pictures) · blending sounds and the odd sound out ❌ (needs recorded sounds; text-to-speech reads letter names) |
+| Sight words | ✅ "Sight Words" (hear it, pick it among look-alikes: the / they / then) |
+| Numbers and days of the week by ear | ✅ "Numbers" (fifteen vs fifty traps), "Days of the Week" · prices and dates ❌ |
 | Simple classroom instructions ("Open your book", "Stop") | ❌ |
 | "What's your name? / How old are you? / What is it?" | ❌ in grade 3 (grade 4 has 3 fixed items) |
 | Full stop, question mark, capital letter at the start of a sentence | ❌ |
@@ -209,11 +209,11 @@ Same as grade 3 above (one shared pool). Grade 4 should get the harder half: ver
 ## Top 10 next steps (value ÷ effort)
 
 1. **Data charts for grades 1–2** (bar chart, pictogram, table): reuse the grade-3 chart generator with small numbers. Grade 2 gives it 10 hours, and the app has nothing.
-2. **Division with remainder in grade 3**: it already exists, only add it to the grade-3 list.
-3. **Word problems for grades 1–4**: generated from templates, with pictures in grade 1. Today there are only 3 fixed ones.
+2. ~~Division with remainder in grade 3~~ (done 2026-11-29).
+3. **Word problems for grades 1, 2 and 4**: generated from templates, with pictures in grade 1. (Grade 3 done 2026-11-29.)
 4. **English grade 4: there is/are, can/can't, prepositions of place, short illustrated stories**.
-5. **English grade 3: rhymes and word families, blending, sight words, days and numbers by ear**.
-6. **Hebrew grades 3–4: synonyms and opposites, verb tenses and persons, main-idea questions**.
+5. ~~English grade 3: rhymes, sight words, days and numbers by ear~~ (done 2026-11-29).
+6. ~~Hebrew grades 3–4: synonyms and opposites, verb tenses, main-idea questions~~ (done 2026-11-29; persons, poetry and idioms still open).
 7. **Hebrew grades 1–2: final letters, prefix letters (ו/ה/ב/ל/מ/ש), more short stories with questions**.
 8. **Math grade 2: money (buy two things, change), digital clock, comparing volume**.
 9. **Math grade 4: length units (km to mm), quadrilateral properties, ½ + ¼**.

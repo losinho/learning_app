@@ -5,6 +5,7 @@
 import { generateColorPhraseMatch, generateColorPhraseReading } from '../age5/englishPhrases.js';
 import { ENGLISH_VOCABULARY_TOPICS, generateEnglishWordMatch, generateEnglishLetterMatch, generateEnglishOddOneOut } from '../age5/english.js';
 import { mixRound } from './roundUtils.js';
+import { generateEnglishRhyme, generateSightWord, generateNumberByEar, generateDayByEar } from './english3more.js';
 import { shuffle } from '../../engine/random.js';
 
 function pickRandom(arr) {
@@ -186,6 +187,10 @@ export function getEnglishGrade3Exercises(count = 20) {
     () => generateColorPhraseMatch(),
     generateEnglishOddOneOut,
     () => generateColorPhraseReading(),
+    generateEnglishRhyme,
+    generateSightWord,
+    generateNumberByEar,
+    generateDayByEar,
     () => generateEnglishLetterMatch()
   ]);
 }

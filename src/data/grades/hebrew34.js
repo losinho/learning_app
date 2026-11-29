@@ -1,8 +1,10 @@
 // Grades 3–4 Hebrew (shared pool — the Ministry sets these goals "by the end of grade 4").
 // Curated reading passages and root questions (src/data/age8_9/hebrew.js) plus generated grammar questions
-// from the program's language topics: gender/number agreement, number words, סמיכות.
+// from the program's language topics: gender/number agreement, number words, סמיכות, synonyms and opposites,
+// verb tenses, and main idea vs. details (hebrew34more.js).
 import { hebrewAge8_9ReadingPassages, hebrewAge8_9Grammar } from '../age8_9/hebrew.js';
 import { mixRound } from './roundUtils.js';
+import { generateSynonymOpposite, generateVerbTense, generateMainIdea } from './hebrew34more.js';
 import { shuffle } from '../../engine/random.js';
 
 function pickRandom(arr) {
@@ -141,5 +143,7 @@ function curatedItems() {
 // About half the round comes from the curated pool (a different sample each round), half is generated
 export function getHebrewGrades3And4Exercises(count = 20) {
   const curated = shuffle(curatedItems()).slice(0, Math.ceil(count / 2));
-  return mixRound(count, [generateAgreement, generateNumberWords, generateConstruct], curated);
+  return mixRound(count, [
+    generateAgreement, generateSynonymOpposite, generateNumberWords, generateVerbTense, generateConstruct, generateMainIdea
+  ], curated);
 }

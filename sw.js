@@ -1,5 +1,5 @@
 // Service Worker for 100% offline capability
-const CACHE_NAME = 'edu-learning-app-v53';
+const CACHE_NAME = 'edu-learning-app-v55';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -24,6 +24,7 @@ const ASSETS_TO_CACHE = [
   './src/engine/grade4_math.js',
   './src/engine/findInPicture.js',
   './src/engine/ganMath.js',
+  './src/engine/grade3_more.js',
   './src/engine/shapes.js',
   './src/engine/coins.js',
   './src/engine/spatial.js',
@@ -41,6 +42,7 @@ const ASSETS_TO_CACHE = [
   './src/data/grades/math3.js',
   './src/data/grades/math4.js',
   './src/data/grades/english3.js',
+  './src/data/grades/english3more.js',
   './src/data/grades/hebrew1.js',
   './src/data/grades/math1.js',
   './src/engine/grade1_math.js',
@@ -48,6 +50,7 @@ const ASSETS_TO_CACHE = [
   './src/data/grades/hebrew2.js',
   './src/data/grades/math2.js',
   './src/data/grades/hebrew34.js',
+  './src/data/grades/hebrew34more.js',
   './src/data/grades/english4.js',
   './src/engine/area.js',
   './src/components/gradeChoiceModal.js',
